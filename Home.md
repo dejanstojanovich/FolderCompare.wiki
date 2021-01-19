@@ -6,7 +6,7 @@ Build the application in the IDE of your choice and start it as any other Java a
 java -jar FolderCompare.jar
 ```
 Above command works if Java executable is on the system path and the command is executed within the parent folder of the application. If necessary specify absolute path for the application.
-The application works in the browser, the default port is `2222` and it can be changed in the `application.properties` before building the application.
+The application works in the browser, the default port is `2222` and it can be changed in the [application.properties](https://github.com/dejanstojanovich/FolderCompare/blob/main/src/main/resources/application.properties) before building the application.
 It can be accessed on the same computer by specifying the port:
 ```shell
 http://localhost:2222/
