@@ -53,3 +53,42 @@ In order to display and compare the files correctly, proper charset should be se
 
 ## Limitations
 The application works only as a viewer. Editing or deleting files is deliberately left out.
+
+## Possible issues
+For older Java versions [pom.xml](https://github.com/dejanstojanovich/FolderCompare/blob/main/pom.xml) should be updated and specify the version available on the system:
+
+```shell
+    <properties>
+        <java.version>11</java.version>
+    </properties>
+```
+
+If the project fails to build because it can not download dependencies, possible cause might be older Maven version (experienced with 3.0.5). The problem is caused because Maven is trying to download dependencies via `http` and not `https` and failing. The solution would be to upgrade Maven or add the correct repository information to [pom.xml](https://github.com/dejanstojanovich/FolderCompare/blob/main/pom.xml) directly under the `project` tag:
+
+```shell
+<pluginRepositories>
+        <pluginRepository>
+            <id>central</id>
+            <name>Central Repository</name>
+            <url>https://repo.maven.apache.org/maven2</url>
+            <layout>default</layout>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+            <releases>
+                <updatePolicy>never</updatePolicy>
+            </releases>
+        </pluginRepository>
+    </pluginRepositories>
+    <repositories>
+        <repository>
+            <id>central</id>
+            <name>Central Repository</name>
+            <url>https://repo.maven.apache.org/maven2</url>
+            <layout>default</layout>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
+```
